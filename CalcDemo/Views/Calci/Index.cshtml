@@ -1,0 +1,40 @@
+﻿@model CalcDemo.Models.Calci
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h4>Calci</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Index">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="X" class="control-label"></label>
+                <input asp-for="X" class="form-control" />
+                <span asp-validation-for="X" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Y" class="control-label"></label>
+                <input asp-for="Y" class="form-control" />
+                <span asp-validation-for="Y" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Add" name="b1"class="btn btn-primary" />
+                <input type="submit" value="Sub" name="b1" class="btn btn-primary" />
+                <input type="submit" value="Mul" name="b1" class="btn btn-primary" />
+                <input type="submit" value="Div" name="b1" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    @if (ViewBag.Result != null)
+    {
+        <h3>Result: @ViewBag.Result</h3>
+    }
+</div>
